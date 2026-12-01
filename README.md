@@ -7,9 +7,9 @@ UrbanStep is a fictional sneaker shop built with HTML5, CSS3 and vanilla JavaScr
 - `index.html` — homepage and featured products
 - `shop.html` — product listing and price sorting
 - `product.html` — product details selected by URL query string
-- `cart.html` — demo cart stored in browser localStorage; no checkout/payment
+- `cart.html` — shopping bag stored in browser localStorage; checkout/payment are not configured
 - `about.html` — fictional brand story
-- `contact.html` — front-end-only demo form; does not send/store details
+- `contact.html` — contact form; requires a delivery endpoint before it can send messages
 - `blog.html` — sample SEO-oriented articles
 - `assets/style.css` — layout, typography, responsive design
 - `assets/products.js` — fictional product catalogue
@@ -22,7 +22,7 @@ UrbanStep is a fictional sneaker shop built with HTML5, CSS3 and vanilla JavaScr
 2. Open the `urbanstep-website` folder in Visual Studio Code.
 3. Install the free **Live Server** extension (optional but convenient).
 4. Right-click `index.html` and choose **Open with Live Server**.
-5. Test the navigation, product pages, sorting, cart and demo contact form.
+5. Test the navigation, product pages, sorting, bag and contact form status.
 
 You can also open `index.html` directly in a browser. A local server is recommended for a more realistic development workflow.
 
@@ -48,9 +48,9 @@ Use your actual GitHub username. If you choose a different repository name, upda
 ## Learning notes and limitations
 
 - Product names, prices, brand claims and checkout are fictional.
-- The cart uses browser `localStorage` on the visitor's device.
-- Contact form feedback is local only. No information is transmitted.
-- There is no backend, inventory, real order processing or payment gateway.
+- The bag uses browser `localStorage` on the visitor's device. Each visitor's bag is local to their browser and is not shared with you.
+- Products and prices are fictional. There is no inventory, order processing, checkout or payment gateway.
+- The contact form is not connected by default. To enable message delivery, configure a form-service endpoint in the `data-endpoint` attribute on the form in `contact.html`. The endpoint must accept a `POST` with `FormData` and allow requests from your website (CORS). Test delivery with a message before publishing, and update the form's privacy notice to match the provider and your data practices.
 - Product photos and Google Fonts load from third-party services and require an internet connection. Replace them with appropriately licensed images before commercial use.
 - No analytics or advertising trackers are installed by default. Add GA4, Google Tag Manager or Meta Pixel only after learning consent, privacy disclosures, event design and testing.
 - GitHub Pages serves static files; it does not provide a database or server-side processing.
